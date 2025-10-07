@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Six Star Cruises - Luxury Redefined</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #d4af37;
+            --light-bg: #f8f9fa;
+            --dark-text: #212529;
+            --light-text: #6c757d;
+            --luxury-gold: #c9a961;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--secondary-color);
+        }
+        
+        /* Header & Navigation */
+        .top-bar {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .main-header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color) !important;
+        }
+        
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            margin: 0 15px;
+            color: var(--dark-text) !important;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: var(--secondary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 15px;
+            border-radius: 0;
+            min-width: 250px;
+        }
+        
+        .dropdown-item {
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--light-bg);
+            color: var(--secondary-color);
+        }
+        
+        .nav-image-dropdown {
+            position: relative;
+        }
+        
+        .nav-image-dropdown .dropdown-menu {
+            width: 600px;
+            padding: 0;
+            overflow: hidden;
+        }
+        
+        .nav-image-row {
+            display: flex;
+        }
+        
+        .nav-image-col {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .nav-image-col img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+        
+        .nav-image-col h5 {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+        
+        .nav-image-col p {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+        
+        .btn-luxury {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: 500;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+        
+        .btn-luxury:hover {
+            background-color: var(--luxury-gold);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline-luxury {
+            background-color: transparent;
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+            padding: 12px 25px;
+            font-weight: 500;
+            border-radius: 0;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 14px;
+        }
+        
+        .btn-outline-luxury:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        .hero-slider {
+            position: relative;
+            height: 100%;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+        }
+        
+        .hero-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+        }
+        
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%);
+            color: white;
+            max-width: 600px;
+        }
+        
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .hero-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .hero-indicator.active {
+            background-color: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+        
+        /* Search Section */
+        .search-section {
+            background-color: var(--light-bg);
+            padding: 40px 0;
+            position: relative;
+            margin-top: -80px;
+            z-index: 10;
+        }
+        
+        .search-container {
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .search-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .search-tab {
+            padding: 10px 20px;
+            font-weight: 500;
+            color: var(--light-text);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .search-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .search-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .search-field {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .search-field label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+        
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 0;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-field input:focus,
+        .search-field select:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+            outline: none;
+        }
+        
+        .search-btn {
+            align-self: flex-end;
+            padding: 12px 30px;
+        }
+        
+        /* Featured Section */
+        .featured-section {
+            padding: 80px 0;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-header h2 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .section-header p {
+            font-size: 18px;
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .featured-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .featured-card {
+            background-color: white;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .featured-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .featured-card-img {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .featured-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .featured-card:hover .featured-card-img img {
+            transform: scale(1.05);
+        }
+        
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .featured-card-content {
+            padding: 25px;
+        }
+        
+        .featured-card-title {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .featured-card-subtitle {
+            font-size: 16px;
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+        
+        .featured-card-price {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .featured-card-price span {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--light-text);
+        }
+        
+        /* Cruise Lines Section */
+        .cruise-lines-section {
+            background-color: var(--light-bg);
+            padding: 80px 0;
+        }
+        
+        .cruise-lines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+        
+        .cruise-line-card {
+            background-color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .cruise-line-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .cruise-line-card img {
+            height: 60px;
+            margin-bottom: 15px;
+            filter: grayscale(100%);
+            transition: all 0.3s ease;
+        }
+        
+        .cruise-line-card:hover img {
+            filter: grayscale(0%);
+        }
+        
+        .cruise-line-card h5 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .cruise-line-card p {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 0;
+        }
+        
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 0;
+            background: linear-gradient(rgba(26, 54, 93, 0.9), rgba(26, 54, 93, 0.9)), url('https://picsum.photos/seed/luxurycruiseship/1920/800.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+        
+        .testimonials-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-card {
+            text-align: center;
+            padding: 0 30px;
+        }
+        
+        .testimonial-text {
+            font-size: 24px;
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--secondary-color);
+        }
+        
+        .testimonial-author-info h5 {
+            margin-bottom: 5px;
+            font-size: 18px;
+        }
+        
+        .testimonial-author-info p {
+            margin-bottom: 0;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        .testimonial-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        
+        .testimonial-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-indicator.active {
+            background-color: var(--secondary-color);
+            width: 25px;
+            border-radius: 5px;
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: var(--primary-color);
+            padding: 60px 0;
+            color: white;
+        }
+        
+        .newsletter-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-content h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        
+        .newsletter-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 0;
+            font-size: 16px;
+        }
+        
+        .newsletter-form button {
+            padding: 15px 30px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: var(--luxury-gold);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0a1929;
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h4 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(255,255,255,0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+        }
+        
+        /* Deals Page Specific Styles */
+        .deals-hero {
+            background: linear-gradient(rgba(26, 54, 93, 0.7), rgba(26, 54, 93, 0.7)), url('https://picsum.photos/seed/luxurycruisedeals/1920/600.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0 80px;
+            color: white;
+            text-align: center;
+        }
+        
+        .deals-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        
+        .deals-hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .filter-section {
+            background-color: var(--light-bg);
+            padding: 40px 0;
+        }
+        
+        .filter-container {
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .filter-group h5 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .filter-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--secondary-color);
+        }
+        
+        .filter-option label {
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+        
+        .deals-results {
+            padding: 60px 0;
+        }
+        
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .results-count {
+            font-size: 18px;
+        }
+        
+        .results-count span {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+        
+        .sort-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sort-dropdown select {
+            padding: 8px 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 0;
+            font-size: 14px;
+        }
+        
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .deal-card {
+            background-color: white;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .deal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .deal-card-img {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .deal-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .deal-card:hover .deal-card-img img {
+            transform: scale(1.05);
+        }
+        
+        .deal-discount {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 0;
+        }
+        
+        .deal-card-content {
+            padding: 25px;
+        }
+        
+        .deal-card-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .deal-card-subtitle {
+            font-size: 16px;
+            color: var(--light-text);
+            margin-bottom: 15px;
+        }
+        
+        .deal-card-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .deal-card-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .deal-card-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .deal-card-price .original {
+            font-size: 16px;
+            color: var(--light-text);
+            text-decoration: line-through;
+        }
+        
+        .deal-card-price .current {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        
+        .pagination {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .pagination button {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: white;
+            border: 1px solid #e9ecef;
+            color: var(--dark-text);
+            transition: all 0.3s ease;
+        }
+        
+        .pagination button:hover {
+            background-color: var(--light-bg);
+        }
+        
+        .pagination button.active {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+        
+        /* Itinerary Page Specific Styles */
+        .itinerary-hero {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+        
+        .itinerary-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .itinerary-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 100%);
+        }
+        
+        .itinerary-hero-content {
+            position: absolute;
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%);
+            color: white;
+            max-width: 600px;
+        }
+        
+        .itinerary-hero-content h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+        
+        .itinerary-hero-content p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .itinerary-breadcrumb {
+            position: absolute;
+            bottom: 30px;
+            left: 5%;
+        }
+        
+        .breadcrumb {
+            background-color: transparent;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .breadcrumb-item {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .breadcrumb-item.active {
+            color: white;
+        }
+        
+        .breadcrumb-item + .breadcrumb-item::before {
+            content: ">";
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .itinerary-overview {
+            padding: 60px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .overview-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+        
+        .overview-content h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .overview-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .overview-highlights {
+            background-color: white;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .overview-highlights h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .highlight-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .highlight-content h5 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        
+        .highlight-content p {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 0;
+        }
+        
+        .itinerary-details {
+            padding: 60px 0;
+        }
+        
+        .itinerary-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .itinerary-tab {
+            padding: 15px 25px;
+            font-weight: 500;
+            color: var(--light-text);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .itinerary-tab.active {
+            color: var(--primary-color);
+            border-bottom-color: var(--secondary-color);
+        }
+        
+        .itinerary-tab-content {
+            display: none;
+        }
+        
+        .itinerary-tab-content.active {
+            display: block;
+        }
+        
+        .day-card {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .day-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .day-number {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .day-content {
+            flex: 1;
+        }
+        
+        .day-content h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .day-content h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .day-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .day-activities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .activity-tag {
+            background-color: var(--light-bg);
+            padding: 8px 15px;
+            font-size: 14px;
+            border-radius: 20px;
+        }
+        
+        .ship-info {
+            padding: 60px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .ship-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .ship-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .ship-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: all 0.5s ease;
+        }
+        
+        .ship-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .ship-details h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .ship-details p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .ship-features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .ship-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .ship-feature i {
+            color: var(--secondary-color);
+        }
+        
+        .pricing-section {
+            padding: 60px 0;
+        }
+        
+        .pricing-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .pricing-header h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .pricing-header p {
+            font-size: 16px;
+            color: var(--light-text);
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background-color: white;
+            border: 1px solid #e9ecef;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.featured::before {
+            content: "Most Popular";
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 20px;
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .pricing-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        
+        .pricing-card .price {
+            font-size: 36px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .pricing-card .price-note {
+            font-size: 14px;
+            color: var(--light-text);
+            margin-bottom: 20px;
+        }
+        
+        .pricing-features {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .pricing-feature i {
+            color: var(--secondary-color);
+        }
+        
+        .cta-section {
+            padding: 60px 0;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-content h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-content p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .overview-container,
+            .ship-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .featured-cards {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .deals-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-image-dropdown .dropdown-menu {
+                width: 100%;
+            }
+            
+            .nav-image-row {
+                flex-direction: column;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+            
+            .hero-content p {
+                font-size: 16px;
+            }
+            
+            .featured-cards,
+            .deals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .search-field {
+                width: 100%;
+            }
+            
+            .search-btn {
+                width: 100%;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .day-card {
+                flex-direction: column;
+            }
+            
+            .day-number {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+            
+            .ship-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-header h2 {
+                font-size: 32px;
+            }
+            
+            .deals-hero h1,
+            .itinerary-hero-content h1 {
+                font-size: 32px;
+            }
+            
+            .cruise-lines-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonial-text {
+                font-size: 20px;
+            }
+            
+            .newsletter-content h2 {
+                font-size: 28px;
+            }
+            
+            .results-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="d-flex align-items-center gap-3">
+                        <span><i class="fas fa-phone"></i> 0800 072 0805</span>
+                        <span><i class="fas fa-envelope"></i> info@sixstarcruises.co.uk</span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="d-flex align-items-center justify-content-end gap-3">
+                        <a href="#" class="text-white"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg">
+                <a class="navbar-brand" href="index.html">Six Star Cruises</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item nav-image-dropdown dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="cruiseLinesDropdown" role="button" data-bs-toggle="dropdown">
+                                Cruise Lines
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="cruiseLinesDropdown">
+                                <div class="nav-image-row">
+                                    <div class="nav-image-col">
+                                        <img src="https://yachtera.tokotema.com/wp-content/uploads/2024/06/huge-luxury-yacht-cruising-offshore-2023-11-27-05-31-43-utc-1.jpg" alt="Regent Seven Seas Luxury Cruise">
+                                        <h5>Regent Seven Seas</h5>
+                                        <p>The most inclusive luxury experience</p>
+                                        <a href="#" class="btn btn-luxury btn-sm">Explore</a>
+                                    </div>
+                                    <div class="nav-image-col">
+                                        <img src="https://picsum.photos/seed/luxurycruisesilversea/300/200.jpg" alt="Silversea Luxury Cruise Ship">
+                                        <h5>Silversea</h5>
+                                        <p>Ultra-luxury cruising to over 900 destinations</p>
+                                        <a href="#" class="btn btn-luxury btn-sm">Explore</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item nav-image-dropdown dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="destinationsDropdown" role="button" data-bs-toggle="dropdown">
+                                Destinations
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="destinationsDropdown">
+                                <div class="nav-image-row">
+                                    <div class="nav-image-col">
+                                        <img src="https://picsum.photos/seed/luxurycruisecaribbean/300/200.jpg" alt="Luxury Caribbean Cruise">
+                                        <h5>Caribbean</h5>
+                                        <p>Tropical paradise with crystal-clear waters</p>
+                                        <a href="#" class="btn btn-luxury btn-sm">Explore</a>
+                                    </div>
+                                    <div class="nav-image-col">
+                                        <img src="https://picsum.photos/seed/luxurycruisemediterranean/300/200.jpg" alt="Luxury Mediterranean Cruise">
+                                        <h5>Mediterranean</h5>
+                                        <p>History, culture, and stunning coastlines</p>
+                                        <a href="#" class="btn btn-luxury btn-sm">Explore</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="deals.html">Deals</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Ships</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Home Page Content -->
+    <div id="homePage">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-slider">
+                <div class="hero-slide active">
+                    <img src="https://fse.jegtheme.com/venessy/wp-content/uploads/sites/95/2025/05/medium-yacht.webp" alt="Luxury Cruise Ship on Ocean">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <h1>Experience Luxury Redefined</h1>
+                        <p>Embark on an extraordinary journey with the world's most prestigious cruise lines, where every detail is meticulously crafted to exceed your expectations.</p>
+                        <a href="#" class="btn btn-luxury">Explore Our Cruises</a>
+                    </div>
+                </div>
+                <div class="hero-slide">
+                    <img src="https://fse.jegtheme.com/venessy/wp-content/uploads/sites/95/2025/05/beautiful-yacht.webp" alt="Luxury Cruise Ship at Sunset">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <h1>Discover Unforgettable Destinations</h1>
+                        <p>From the pristine beaches of the Caribbean to the ancient wonders of the Mediterranean, explore the world's most captivating locations in unparalleled comfort.</p>
+                        <a href="#" class="btn btn-luxury">View Destinations</a>
+                    </div>
+                </div>
+                <div class="hero-slide">
+                    <img src="https://yachtera.tokotema.com/wp-content/uploads/2024/06/huge-luxury-yacht-cruising-offshore-2023-11-27-05-31-43-utc-1.jpg" alt="Luxury Cruise Suite with Ocean View">
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        <h1>Exclusive Offers Just for You</h1>
+                        <p>Take advantage of our limited-time deals and special promotions on the world's most luxurious cruise experiences.</p>
+                        <a href="deals.html" class="btn btn-luxury">View Special Offers</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-indicators">
+                <div class="hero-indicator active" data-slide="0"></div>
+                <div class="hero-indicator" data-slide="1"></div>
+                <div class="hero-indicator" data-slide="2"></div>
+            </div>
+        </section>
+        
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="container">
+                <div class="search-container">
+                    <div class="search-tabs">
+                        <div class="search-tab active">Cruise Search</div>
+                        <div class="search-tab">Deals</div>
+                        <div class="search-tab">Ships</div>
+                    </div>
+                    <form class="search-form">
+                        <div class="search-field">
+                            <label>Destination</label>
+                            <select>
+                                <option>All Destinations</option>
+                                <option>Caribbean</option>
+                                <option>Mediterranean</option>
+                                <option>Alaska</option>
+                                <option>Northern Europe</option>
+                                <option>Asia</option>
+                                <option>South Pacific</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Departure Month</label>
+                            <select>
+                                <option>Any Month</option>
+                                <option>January</option>
+                                <option>February</option>
+                                <option>March</option>
+                                <option>April</option>
+                                <option>May</option>
+                                <option>June</option>
+                                <option>July</option>
+                                <option>August</option>
+                                <option>September</option>
+                                <option>October</option>
+                                <option>November</option>
+                                <option>December</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Cruise Line</label>
+                            <select>
+                                <option>All Cruise Lines</option>
+                                <option>Regent Seven Seas</option>
+                                <option>Silversea</option>
+                                <option>Seabourn</option>
+                                <option>Oceania</option>
+                                <option>Crystal</option>
+                                <option>Azamara</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Duration</label>
+                            <select>
+                                <option>Any Duration</option>
+                                <option>1-3 Nights</option>
+                                <option>4-6 Nights</option>
+                                <option>7-9 Nights</option>
+                                <option>10-12 Nights</option>
+                                <option>13+ Nights</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-luxury search-btn">Search Cruises</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Featured Section -->
+        <section class="featured-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Featured Luxury Cruises</h2>
+                    <p>Discover our handpicked selection of extraordinary cruise experiences from the world's most prestigious cruise lines.</p>
+                </div>
+                <div class="featured-cards">
+                    <div class="featured-card">
+                        <div class="featured-card-img">
+                            <img src="https://picsum.photos/seed/luxurymediterraneancruise/400/250.jpg" alt="Luxury Mediterranean Cruise Ship">
+                            <div class="featured-badge">Exclusive</div>
+                        </div>
+                        <div class="featured-card-content">
+                            <h3 class="featured-card-title">Mediterranean Splendor</h3>
+                            <p class="featured-card-subtitle">Regent Seven Seas Cruises</p>
+                            <div class="featured-card-price">
+                                From £4,299 <span>per person</span>
+                            </div>
+                            <p>Experience the timeless beauty of the Mediterranean with visits to iconic ports like Barcelona, Rome, and Athens.</p>
+                            <a href="itinerary.html" class="btn btn-outline-luxury">View Details</a>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="featured-card-img">
+                            <img src="https://picsum.photos/seed/luxurycaribbeancruise/400/250.jpg" alt="Luxury Caribbean Cruise Beach">
+                            <div class="featured-badge">Best Seller</div>
+                        </div>
+                        <div class="featured-card-content">
+                            <h3 class="featured-card-title">Caribbean Paradise</h3>
+                            <p class="featured-card-subtitle">Silversea Cruises</p>
+                            <div class="featured-card-price">
+                                From £3,799 <span>per person</span>
+                            </div>
+                            <p>Indulge in the ultimate tropical escape with pristine beaches, crystal-clear waters, and vibrant island cultures.</p>
+                            <a href="itinerary.html" class="btn btn-outline-luxury">View Details</a>
+                        </div>
+                    </div>
+                    <div class="featured-card">
+                        <div class="featured-card-img">
+                            <img src="https://picsum.photos/seed/luxuryalaskancruise/400/250.jpg" alt="Luxury Alaska Cruise Glacier">
+                            <div class="featured-badge">New</div>
+                        </div>
+                        <div class="featured-card-content">
+                            <h3 class="featured-card-title">Alaskan Adventure</h3>
+                            <p class="featured-card-subtitle">Seabourn</p>
+                            <div class="featured-card-price">
+                                From £5,199 <span>per person</span>
+                            </div>
+                            <p>Witness the breathtaking beauty of Alaska's glaciers, wildlife, and pristine wilderness on this unforgettable journey.</p>
+                            <a href="itinerary.html" class="btn btn-outline-luxury">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Cruise Lines Section -->
+        <section class="cruise-lines-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Prestigious Cruise Lines</h2>
+                    <p>Partnering with the world's most renowned luxury cruise lines to bring you exceptional experiences.</p>
+                </div>
+                <div class="cruise-lines-grid">
+                    <div class="cruise-line-card">
+                        <img src="https://picsum.photos/seed/luxurycruiseregentlogo/200/60.jpg" alt="Regent Seven Seas Luxury Cruise Logo">
+                        <h5>Regent Seven Seas</h5>
+                        <p>The most inclusive luxury experience</p>
+                    </div>
+                    <div class="cruise-line-card">
+                        <img src="https://picsum.photos/seed/luxurycruisesilversealogo/200/60.jpg" alt="Silversea Luxury Cruise Logo">
+                        <h5>Silversea</h5>
+                        <p>Ultra-luxury cruising worldwide</p>
+                    </div>
+                    <div class="cruise-line-card">
+                        <img src="https://picsum.photos/seed/luxurycruiseseabournlogo/200/60.jpg" alt="Seabourn Luxury Cruise Logo">
+                        <h5>Seabourn</h5>
+                        <p>Intimate, ultra-luxury journeys</p>
+                    </div>
+                    <div class="cruise-line-card">
+                        <img src="https://picsum.photos/seed/luxurycruiseoceanialogo/200/60.jpg" alt="Oceania Luxury Cruise Logo">
+                        <h5>Oceania</h5>
+                        <p>Finest cuisine at sea</p>
+                    </div>
+                    <div class="cruise-line-card">
+                        <img src="https://picsum.photos/seed/luxurycruisecrystallogo/200/60.jpg" alt="Crystal Luxury Cruise Logo">
+                        <h5>Crystal</h5>
+                        <p>Resort-style luxury cruising</p>
+                    </div>
+                    <div class="cruise-line-card">
+                        <img src="https://picsum.photos/seed/luxurycruiseazamaralogo/200/60.jpg" alt="Azamara Luxury Cruise Logo">
+                        <h5>Azamara</h5>
+                        <p>Destination immersion</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header text-white">
+                    <h2>What Our Clients Say</h2>
+                    <p>Discover why discerning travelers choose Six Star Cruises for their luxury vacation experiences.</p>
+                </div>
+                <div class="testimonials-container">
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">"Six Star Cruises provided an absolutely flawless experience from start to finish. The attention to detail and personalized service made our Mediterranean cruise truly unforgettable."</p>
+                        <div class="testimonial-author">
+                            <img src="https://picsum.photos/seed/luxurycruiseclient1/60/60.jpg" alt="Luxury Cruise Client">
+                            <div class="testimonial-author-info">
+                                <h5>Elizabeth Thompson</h5>
+                                <p>Mediterranean Cruise, September 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-indicators">
+                    <div class="testimonial-indicator active"></div>
+                    <div class="testimonial-indicator"></div>
+                    <div class="testimonial-indicator"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2>Exclusive Offers & Travel Inspiration</h2>
+                    <p>Subscribe to our newsletter for the latest luxury cruise deals and destination highlights.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email address">
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Deals Page Content -->
+    <div id="dealsPage" style="display: none;">
+        <!-- Deals Hero -->
+        <section class="deals-hero">
+            <div class="container">
+                <h1>Luxury Cruise Deals</h1>
+                <p>Discover exceptional value on the world's most prestigious cruise lines with our exclusive offers and limited-time promotions.</p>
+            </div>
+        </section>
+        
+        <!-- Filter Section -->
+        <section class="filter-section">
+            <div class="container">
+                <div class="filter-container">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <h5>Destination</h5>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="dest1" checked>
+                                    <label for="dest1">Caribbean</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="dest2" checked>
+                                    <label for="dest2">Mediterranean</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="dest3">
+                                    <label for="dest3">Alaska</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="dest4">
+                                    <label for="dest4">Northern Europe</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <h5>Cruise Line</h5>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="line1" checked>
+                                    <label for="line1">Regent Seven Seas</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="line2" checked>
+                                    <label for="line2">Silversea</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="line3">
+                                    <label for="line3">Seabourn</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="line4">
+                                    <label for="line4">Oceania</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <h5>Departure Month</h5>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="month1">
+                                    <label for="month1">January - March</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="month2" checked>
+                                    <label for="month2">April - June</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="month3" checked>
+                                    <label for="month3">July - September</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="month4">
+                                    <label for="month4">October - December</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="filter-group">
+                            <h5>Special Offers</h5>
+                            <div class="filter-options">
+                                <div class="filter-option">
+                                    <input type="checkbox" id="offer1" checked>
+                                    <label for="offer1">Free Flights</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="offer2" checked>
+                                    <label for="offer2">Onboard Credit</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="offer3">
+                                    <label for="offer3">Free Gratuities</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="offer4">
+                                    <label for="offer4">Free Excursions</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button class="btn btn-luxury">Apply Filters</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Deals Results -->
+        <section class="deals-results">
+            <div class="container">
+                <div class="results-header">
+                    <div class="results-count">Showing <span>12</span> Luxury Cruise Deals</div>
+                    <div class="sort-dropdown">
+                        <label>Sort by:</label>
+                        <select>
+                            <option>Most Popular</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Duration: Short to Long</option>
+                            <option>Duration: Long to Short</option>
+                            <option>Departure Date</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="deals-grid">
+                    <div class="deal-card">
+                        <div class="deal-card-img">
+                            <img src="https://picsum.photos/seed/luxurymediterraneandeal/400/220.jpg" alt="Luxury Mediterranean Cruise Deal">
+                            <div class="deal-discount">Save 25%</div>
+                        </div>
+                        <div class="deal-card-content">
+                            <h3 class="deal-card-title">Mediterranean Grand Voyage</h3>
+                            <p class="deal-card-subtitle">Regent Seven Seas Cruises</p>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-calendar"></i> 12 Nights</span>
+                                <span><i class="fas fa-ship"></i> Seven Seas Splendor</span>
+                            </div>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Barcelona to Venice</span>
+                                <span><i class="fas fa-calendar-alt"></i> Oct 15, 2023</span>
+                            </div>
+                            <div class="deal-card-price">
+                                <span class="original">£5,999</span>
+                                <span class="current">£4,499</span>
+                            </div>
+                            <div class="deal-offers">
+                                <span class="badge bg-secondary me-1">Free Flights</span>
+                                <span class="badge bg-secondary me-1">£500 Onboard Credit</span>
+                            </div>
+                            <a href="itinerary.html" class="btn btn-luxury mt-3">View Deal</a>
+                        </div>
+                    </div>
+                    <div class="deal-card">
+                        <div class="deal-card-img">
+                            <img src="https://picsum.photos/seed/luxurycaribbeandeal/400/220.jpg" alt="Luxury Caribbean Cruise Deal">
+                            <div class="deal-discount">Save 30%</div>
+                        </div>
+                        <div class="deal-card-content">
+                            <h3 class="deal-card-title">Caribbean Island Hopping</h3>
+                            <p class="deal-card-subtitle">Silversea Cruises</p>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-calendar"></i> 10 Nights</span>
+                                <span><i class="fas fa-ship"></i> Silver Moon</span>
+                            </div>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Roundtrip Miami</span>
+                                <span><i class="fas fa-calendar-alt"></i> Nov 5, 2023</span>
+                            </div>
+                            <div class="deal-card-price">
+                                <span class="original">£4,799</span>
+                                <span class="current">£3,359</span>
+                            </div>
+                            <div class="deal-offers">
+                                <span class="badge bg-secondary me-1">Free Flights</span>
+                                <span class="badge bg-secondary me-1">Free Gratuities</span>
+                            </div>
+                            <a href="itinerary.html" class="btn btn-luxury mt-3">View Deal</a>
+                        </div>
+                    </div>
+                    <div class="deal-card">
+                        <div class="deal-card-img">
+                            <img src="https://picsum.photos/seed/luxuryalaskandeal/400/220.jpg" alt="Luxury Alaska Cruise Deal">
+                            <div class="deal-discount">Save 20%</div>
+                        </div>
+                        <div class="deal-card-content">
+                            <h3 class="deal-card-title">Alaskan Glaciers & Wildlife</h3>
+                            <p class="deal-card-subtitle">Seabourn</p>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-calendar"></i> 14 Nights</span>
+                                <span><i class="fas fa-ship"></i> Seabourn Odyssey</span>
+                            </div>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Vancouver to Seward</span>
+                                <span><i class="fas fa-calendar-alt"></i> Jun 20, 2024</span>
+                            </div>
+                            <div class="deal-card-price">
+                                <span class="original">£6,499</span>
+                                <span class="current">£5,199</span>
+                            </div>
+                            <div class="deal-offers">
+                                <span class="badge bg-secondary me-1">Free Excursions</span>
+                                <span class="badge bg-secondary me-1">£300 Onboard Credit</span>
+                            </div>
+                            <a href="itinerary.html" class="btn btn-luxury mt-3">View Deal</a>
+                        </div>
+                    </div>
+                    <div class="deal-card">
+                        <div class="deal-card-img">
+                            <img src="https://picsum.photos/seed/luxurynortherneuropedeal/400/220.jpg" alt="Luxury Northern Europe Cruise Deal">
+                            <div class="deal-discount">Save 15%</div>
+                        </div>
+                        <div class="deal-card-content">
+                            <h3 class="deal-card-title">Northern Europe Capitals</h3>
+                            <p class="deal-card-subtitle">Oceania Cruises</p>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-calendar"></i> 11 Nights</span>
+                                <span><i class="fas fa-ship"></i> Marina</span>
+                            </div>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Copenhagen to Stockholm</span>
+                                <span><i class="fas fa-calendar-alt"></i> Aug 12, 2023</span>
+                            </div>
+                            <div class="deal-card-price">
+                                <span class="original">£3,999</span>
+                                <span class="current">£3,399</span>
+                            </div>
+                            <div class="deal-offers">
+                                <span class="badge bg-secondary me-1">Free Flights</span>
+                                <span class="badge bg-secondary me-1">Free Beverage Package</span>
+                            </div>
+                            <a href="itinerary.html" class="btn btn-luxury mt-3">View Deal</a>
+                        </div>
+                    </div>
+                    <div class="deal-card">
+                        <div class="deal-card-img">
+                            <img src="https://picsum.photos/seed/luxuryasiandeal/400/220.jpg" alt="Luxury Asia Cruise Deal">
+                            <div class="deal-discount">Save 35%</div>
+                        </div>
+                        <div class="deal-card-content">
+                            <h3 class="deal-card-title">Asian Treasures</h3>
+                            <p class="deal-card-subtitle">Regent Seven Seas Cruises</p>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-calendar"></i> 16 Nights</span>
+                                <span><i class="fas fa-ship"></i> Seven Seas Explorer</span>
+                            </div>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Singapore to Hong Kong</span>
+                                <span><i class="fas fa-calendar-alt"></i> Oct 30, 2023</span>
+                            </div>
+                            <div class="deal-card-price">
+                                <span class="original">£7,299</span>
+                                <span class="current">£4,744</span>
+                            </div>
+                            <div class="deal-offers">
+                                <span class="badge bg-secondary me-1">Free Flights</span>
+                                <span class="badge bg-secondary me-1">Free Excursions</span>
+                            </div>
+                            <a href="itinerary.html" class="btn btn-luxury mt-3">View Deal</a>
+                        </div>
+                    </div>
+                    <div class="deal-card">
+                        <div class="deal-card-img">
+                            <img src="https://picsum.photos/seed/luxurysouthpacificdeal/400/220.jpg" alt="Luxury South Pacific Cruise Deal">
+                            <div class="deal-discount">Save 25%</div>
+                        </div>
+                        <div class="deal-card-content">
+                            <h3 class="deal-card-title">South Pacific Paradise</h3>
+                            <p class="deal-card-subtitle">Silversea Cruises</p>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-calendar"></i> 14 Nights</span>
+                                <span><i class="fas fa-ship"></i> Silver Whisper</span>
+                            </div>
+                            <div class="deal-card-details">
+                                <span><i class="fas fa-map-marker-alt"></i> Roundtrip Papeete</span>
+                                <span><i class="fas fa-calendar-alt"></i> Jan 15, 2024</span>
+                            </div>
+                            <div class="deal-card-price">
+                                <span class="original">£5,999</span>
+                                <span class="current">£4,499</span>
+                            </div>
+                            <div class="deal-offers">
+                                <span class="badge bg-secondary me-1">Free Flights</span>
+                                <span class="badge bg-secondary me-1">Free Gratuities</span>
+                            </div>
+                            <a href="itinerary.html" class="btn btn-luxury mt-3">View Deal</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="pagination-container">
+                    <div class="pagination">
+                        <button><i class="fas fa-chevron-left"></i></button>
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Itinerary Page Content -->
+    <div id="itineraryPage" style="display: none;">
+        <!-- Itinerary Hero -->
+        <section class="itinerary-hero">
+            <img src="https://picsum.photos/seed/luxurymediterraneanitinerary/1920/500.jpg" alt="Luxury Mediterranean Cruise Itinerary">
+            <div class="itinerary-hero-overlay"></div>
+            <div class="itinerary-hero-content">
+                <h1>Mediterranean Grand Voyage</h1>
+                <p>12 Nights | Barcelona to Venice | Oct 15, 2023</p>
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="btn btn-luxury">Book Now</a>
+                    <a href="#" class="btn btn-outline-luxury text-white border-white">Request Quote</a>
+                </div>
+            </div>
+            <div class="itinerary-breadcrumb">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-white">Home</a></li>
+                        <li class="breadcrumb-item"><a href="deals.html" class="text-white">Deals</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Mediterranean Grand Voyage</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+        
+        <!-- Itinerary Overview -->
+        <section class="itinerary-overview">
+            <div class="container">
+                <div class="overview-container">
+                    <div class="overview-content">
+                        <h2>Cruise Overview</h2>
+                        <p>Embark on an unforgettable Mediterranean journey aboard the luxurious Seven Seas Splendor. This 12-night voyage takes you from the vibrant streets of Barcelona to the romantic canals of Venice, with stops in some of the Mediterranean's most enchanting ports.</p>
+                        <p>Experience the perfect blend of ancient history, stunning architecture, and culinary delights as you explore the French Riviera, the Italian coast, and the Greek Isles. With Regent Seven Seas' all-inclusive luxury, you'll enjoy unlimited shore excursions, fine dining, premium beverages, and gratuities all included in your fare.</p>
+                        <p>This exclusive offer includes free flights from the UK, £500 onboard credit, and a 25% savings on the standard fare. Book now to secure your place on this extraordinary Mediterranean adventure.</p>
+                    </div>
+                    <div class="overview-highlights">
+                        <h3>Cruise Highlights</h3>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-ship"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Luxury Ship</h5>
+                                <p>Seven Seas Splendor</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Duration</h5>
+                                <p>12 Nights</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Route</h5>
+                                <p>Barcelona to Venice</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Special Offers</h5>
+                                <p>Free Flights & £500 Onboard Credit</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Savings</h5>
+                                <p>Save 25% on Standard Fare</p>
+                            </div>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Departure Date</h5>
+                                <p>October 15, 2023</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Itinerary Details -->
+        <section class="itinerary-details">
+            <div class="container">
+                <h2 class="text-center mb-5">Detailed Itinerary</h2>
+                <div class="itinerary-tabs">
+                    <div class="itinerary-tab active">Day by Day</div>
+                    <div class="itinerary-tab">Shore Excursions</div>
+                    <div class="itinerary-tab">Dining</div>
+                </div>
+                <div class="itinerary-tab-content active">
+                    <div class="day-card">
+                        <div class="day-number">1</div>
+                        <div class="day-content">
+                            <h3>Barcelona, Spain</h3>
+                            <h4>Departure: 6:00 PM</h4>
+                            <p>Embark the Seven Seas Splendor in Barcelona, the vibrant capital of Catalonia. Arrive early to explore the city's architectural wonders, from Gaudí's Sagrada Família to the Gothic Quarter's medieval streets. Enjoy a leisurely lunch at a seaside restaurant before boarding your luxury cruise ship.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">City Tour</div>
+                                <div class="activity-tag">Architecture</div>
+                                <div class="activity-tag">Catalan Cuisine</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">2</div>
+                        <div class="day-content">
+                            <h3>At Sea</h3>
+                            <h4>Cruising the Mediterranean</h4>
+                            <p>Enjoy a relaxing day at sea as you sail toward the French Riviera. Take advantage of the ship's luxurious amenities, from the spa to the pool deck. Attend a cooking demonstration, participate in a wine tasting, or simply relax on your private balcony as you watch the Mediterranean glide by.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Spa & Wellness</div>
+                                <div class="activity-tag">Culinary Experience</div>
+                                <div class="activity-tag">Entertainment</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">3</div>
+                        <div class="day-content">
+                            <h3>Cannes, France</h3>
+                            <h4>8:00 AM - 6:00 PM</h4>
+                            <p>Experience the glamour of the French Riviera in Cannes, famous for its international film festival and designer boutiques. Stroll along the Boulevard de la Croisette, relax on the sandy beaches, or take an excursion to nearby Nice or the hilltop village of Saint-Paul-de-Vence.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Shopping</div>
+                                <div class="activity-tag">Beach</div>
+                                <div class="activity-tag">Art & Culture</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">4</div>
+                        <div class="day-content">
+                            <h3>Florence/Pisa (Livorno), Italy</h3>
+                            <h4>7:00 AM - 7:00 PM</h4>
+                            <p>From the port of Livorno, explore the Renaissance treasures of Florence or the iconic leaning tower of Pisa. In Florence, marvel at Michelangelo's David, climb the Duomo for panoramic views, and cross the historic Ponte Vecchio. Alternatively, visit Pisa's famous Square of Miracles and its architectural wonders.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Historical Sites</div>
+                                <div class="activity-tag">Art & Museums</div>
+                                <div class="activity-tag">Italian Cuisine</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">5</div>
+                        <div class="day-content">
+                            <h3>Rome (Civitavecchia), Italy</h3>
+                            <h4>7:00 AM - 8:00 PM</h4>
+                            <p>Discover the Eternal City of Rome, where ancient history meets vibrant modern life. Visit the Colosseum, Roman Forum, and Pantheon to experience the glory of the Roman Empire. Toss a coin in the Trevi Fountain, marvel at the artistry of the Vatican Museums and Sistine Chapel, and enjoy authentic Italian cuisine in a charming trattoria.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Ancient History</div>
+                                <div class="activity-tag">Vatican City</div>
+                                <div class="activity-tag">Italian Cuisine</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">6</div>
+                        <div class="day-content">
+                            <h3>Naples/Capri, Italy</h3>
+                            <h4>7:00 AM - 7:00 PM</h4>
+                            <p>Explore the vibrant city of Naples, birthplace of pizza, or take a ferry to the glamorous island of Capri. In Naples, visit the National Archaeological Museum or explore the historic city center. On Capri, ride the funicular to Capri Town, take a boat tour of the Blue Grotto, and enjoy the stunning views from Anacapri.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Island Exploration</div>
+                                <div class="activity-tag">Scenic Views</div>
+                                <div class="activity-tag">Italian Cuisine</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">7</div>
+                        <div class="day-content">
+                            <h3>At Sea</h3>
+                            <h4>Cruising the Ionian Sea</h4>
+                            <p>Enjoy another relaxing day at sea as you sail toward Greece. Attend a lecture on Mediterranean history, participate in a wine tasting, or indulge in a treatment at the spa. In the evening, enjoy a gourmet dinner at one of the ship's specialty restaurants followed by a spectacular show in the theater.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Spa & Wellness</div>
+                                <div class="activity-tag">Culinary Experience</div>
+                                <div class="activity-tag">Entertainment</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">8</div>
+                        <div class="day-content">
+                            <h3>Santorini, Greece</h3>
+                            <h4>8:00 AM - 6:00 PM</h4>
+                            <p>Experience the breathtaking beauty of Santorini, with its iconic white-washed buildings and blue-domed churches perched on dramatic cliffs. Explore the charming villages of Oia and Fira, relax on the unique black sand beaches, and savor local wines while watching one of the world's most famous sunsets.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Scenic Views</div>
+                                <div class="activity-tag">Wine Tasting</div>
+                                <div class="activity-tag">Beach</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">9</div>
+                        <div class="day-content">
+                            <h3>Mykonos, Greece</h3>
+                            <h4>8:00 AM - 10:00 PM</h4>
+                            <p>Discover the cosmopolitan charm of Mykonos, known for its vibrant nightlife, beautiful beaches, and iconic windmills. Wander through the narrow streets of Mykonos Town, relax on Paradise Beach, and visit the nearby sacred island of Delos, birthplace of Apollo and Artemis.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Beach</div>
+                                <div class="activity-tag">Nightlife</div>
+                                <div class="activity-tag">Ancient History</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">10</div>
+                        <div class="day-content">
+                            <h3>Athens (Piraeus), Greece</h3>
+                            <h4>7:00 AM - 6:00 PM</h4>
+                            <p>Explore the historic city of Athens, the cradle of Western civilization. Visit the Acropolis and Parthenon, wander through the ancient Agora, and explore the Plaka district's charming streets. Don't miss the Acropolis Museum, which houses artifacts from the ancient site.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Ancient History</div>
+                                <div class="activity-tag">Museums</div>
+                                <div class="activity-tag">Greek Cuisine</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">11</div>
+                        <div class="day-content">
+                            <h3>Kotor, Montenegro</h3>
+                            <h4>8:00 AM - 5:00 PM</h4>
+                            <p>Discover the medieval charm of Kotor, nestled between dramatic mountains and the Bay of Kotor. Explore the well-preserved Old Town, a UNESCO World Heritage Site, with its winding streets, historic churches, and impressive city walls. Climb to the fortress for breathtaking views of the bay.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Medieval History</div>
+                                <div class="activity-tag">Scenic Views</div>
+                                <div class="activity-tag">UNESCO Site</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="day-card">
+                        <div class="day-number">12</div>
+                        <div class="day-content">
+                            <h3>Venice, Italy</h3>
+                            <h4>Arrival: 8:00 AM</h4>
+                            <p>Disembark in Venice, the city of canals and bridges. Before your departure, take a gondola ride through the romantic waterways, visit St. Mark's Square and Basilica, and explore the labyrinthine streets of this unique city. Say arrivederci to the Mediterranean and your luxury cruise adventure.</p>
+                            <div class="day-activities">
+                                <div class="activity-tag">Gondola Ride</div>
+                                <div class="activity-tag">Historic Sites</div>
+                                <div class="activity-tag">Italian Cuisine</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="itinerary-tab-content">
+                    <p>Shore excursions content would go here...</p>
+                </div>
+                <div class="itinerary-tab-content">
+                    <p>Dining options content would go here...</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ship Info -->
+        <section class="ship-info">
+            <div class="container">
+                <div class="ship-container">
+                    <div class="ship-image">
+                        <img src="https://picsum.photos/seed/luxurycruiseshipsevenseassplendor/600/400.jpg" alt="Seven Seas Splendor Luxury Cruise Ship">
+                    </div>
+                    <div class="ship-details">
+                        <h2>Seven Seas Splendor</h2>
+                        <p>The newest addition to the Regent Seven Seas fleet, Seven Seas Splendor offers the pinnacle of luxury cruising. With a capacity of just 750 guests and a crew of 550, you'll enjoy unparalleled service and attention to detail throughout your journey.</p>
+                        <p>Every suite features a private balcony, elegant marble bathrooms, and personalized touches from the Regent Concierge. The ship boasts multiple gourmet dining venues, a world-class spa, and a sophisticated theater featuring nightly entertainment.</p>
+                        <div class="ship-features">
+                            <div class="ship-feature">
+                                <i class="fas fa-users"></i>
+                                <span>750 Guests</span>
+                            </div>
+                            <div class="ship-feature">
+                                <i class="fas fa-user-tie"></i>
+                                <span>550 Crew</span>
+                            </div>
+                            <div class="ship-feature">
+                                <i class="fas fa-door-open"></i>
+                                <span>375 Suites</span>
+                            </div>
+                            <div class="ship-feature">
+                                <i class="fas fa-utensils"></i>
+                                <span>4 Specialty Restaurants</span>
+                            </div>
+                            <div class="ship-feature">
+                                <i class="fas fa-spa"></i>
+                                <span>Full-Service Spa</span>
+                            </div>
+                            <div class="ship-feature">
+                                <i class="fas fa-swimming-pool"></i>
+                                <span>2 Pools & 4 Whirlpools</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline-luxury">Learn More About This Ship</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pricing Section -->
+        <section class="pricing-section">
+            <div class="container">
+                <div class="pricing-container">
+                    <div class="pricing-header">
+                        <h2>Suite Options & Pricing</h2>
+                        <p>Select from our luxurious suite categories, each offering exceptional comfort and elegant design.</p>
+                    </div>
+                    <div class="pricing-cards">
+                        <div class="pricing-card">
+                            <h3>Deluxe Suite</h3>
+                            <div class="price">£4,499</div>
+                            <div class="price-note">per person</div>
+                            <div class="pricing-features">
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>307 sq ft with balcony</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>King-size bed</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Marble bathroom</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Walk-in closet</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Interactive flat-screen TV</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline-luxury">Select Suite</a>
+                        </div>
+                        <div class="pricing-card featured">
+                            <h3>Penthouse Suite</h3>
+                            <div class="price">£5,999</div>
+                            <div class="price-note">per person</div>
+                            <div class="pricing-features">
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>439 sq ft with balcony</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>King-size bed</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Marble bathroom with tub</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Walk-in closet</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Butler service</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Interactive flat-screen TV</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-luxury">Select Suite</a>
+                        </div>
+                        <div class="pricing-card">
+                            <h3>Master Suite</h3>
+                            <div class="price">£8,999</div>
+                            <div class="price-note">per person</div>
+                            <div class="pricing-features">
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>915 sq ft with balcony</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>King-size bed</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Marble bathroom with tub & shower</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Walk-in closet</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Butler service</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Separate living area</span>
+                                </div>
+                                <div class="pricing-feature">
+                                    <i class="fas fa-check"></i>
+                                    <span>Interactive flat-screen TVs</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline-luxury">Select Suite</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Ready to Experience Mediterranean Luxury?</h2>
+                    <p>Book now to secure your place on this extraordinary Mediterranean voyage with exclusive savings and special offers.</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn btn-luxury">Book Now</a>
+                        <a href="#" class="btn btn-outline-luxury text-white border-white">Request Quote</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>About Six Star Cruises</h4>
+                    <p>Specializing in luxury cruises since 2005, Six Star Cruises offers exceptional service and exclusive deals on the world's most prestigious cruise lines.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Cruise Lines</a></li>
+                        <li><a href="#">Destinations</a></li>
+                        <li><a href="#">Special Offers</a></li>
+                        <li><a href="#">Ships</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Popular Destinations</h4>
+                    <ul>
+                        <li><a href="#">Caribbean Cruises</a></li>
+                        <li><a href="#">Mediterranean Cruises</a></li>
+                        <li><a href="#">Alaskan Cruises</a></li>
+                        <li><a href="#">Northern Europe Cruises</a></li>
+                        <li><a href="#">Asian Cruises</a></li>
+                        <li><a href="#">South Pacific Cruises</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 0800 072 0805</li>
+                        <li><i class="fas fa-envelope"></i> info@sixstarcruises.co.uk</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Lane, London, UK</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Six Star Cruises. All rights reserved. Design By G.ROY | <a href="#">Privacy Policy</a> | <a href="#">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Hero Slider
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroIndicators = document.querySelectorAll('.hero-indicator');
+        let currentSlide = 0;
+        
+        function showSlide(index) {
+            heroSlides.forEach(slide => slide.classList.remove('active'));
+            heroIndicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            heroSlides[index].classList.add('active');
+            heroIndicators[index].classList.add('active');
+            currentSlide = index;
+        }
+        
+        heroIndicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => showSlide(index));
+        });
+        
+        // Auto-advance slides
+        setInterval(() => {
+            const nextSlide = (currentSlide + 1) % heroSlides.length;
+            showSlide(nextSlide);
+        }, 5000);
+        
+        // Testimonial Slider
+        const testimonialIndicators = document.querySelectorAll('.testimonial-indicator');
+        let currentTestimonial = 0;
+        
+        testimonialIndicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                testimonialIndicators.forEach(i => i.classList.remove('active'));
+                indicator.classList.add('active');
+                currentTestimonial = index;
+                // In a real implementation, this would change the testimonial content
+            });
+        });
+        
+        // Search Tabs
+        const searchTabs = document.querySelectorAll('.search-tab');
+        searchTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                searchTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                // In a real implementation, this would change the search form content
+            });
+        });
+        
+        // Itinerary Tabs
+        const itineraryTabs = document.querySelectorAll('.itinerary-tab');
+        const itineraryTabContents = document.querySelectorAll('.itinerary-tab-content');
+        
+        itineraryTabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                itineraryTabs.forEach(t => t.classList.remove('active'));
+                itineraryTabContents.forEach(c => c.classList.remove('active'));
+                
+                tab.classList.add('active');
+                itineraryTabContents[index].classList.add('active');
+            });
+        });
+        
+        // Page Navigation
+        const homeLink = document.querySelector('a[href="index.html"]');
+        const dealsLink = document.querySelector('a[href="deals.html"]');
+        const homePage = document.getElementById('homePage');
+        const dealsPage = document.getElementById('dealsPage');
+        const itineraryPage = document.getElementById('itineraryPage');
+        
+        homeLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            homePage.style.display = 'block';
+            dealsPage.style.display = 'none';
+            itineraryPage.style.display = 'none';
+            window.scrollTo(0, 0);
+        });
+        
+        dealsLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            homePage.style.display = 'none';
+            dealsPage.style.display = 'block';
+            itineraryPage.style.display = 'none';
+            window.scrollTo(0, 0);
+        });
+        
+        // Handle itinerary links
+        const itineraryLinks = document.querySelectorAll('a[href="itinerary.html"]');
+        itineraryLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                homePage.style.display = 'none';
+                dealsPage.style.display = 'none';
+                itineraryPage.style.display = 'block';
+                window.scrollTo(0, 0);
+            });
+        });
+        
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
